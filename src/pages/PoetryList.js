@@ -11,7 +11,7 @@ export default function PoetryList() {
 
         <div className="poem-grid" role="list">
           {poems.map((p) => (
-            <a key={p.id} role="listitem" className="poem-card" href={`#/poetry/${p.id}`}>
+            <a key={p.id} role="listitem" className="poem-card" href={`/poetry/${p.id}`}>
               <div className="poem-card-inner">
                 <h3 className="poem-title">{p.title}</h3>
                 <div className="poem-meta">{p.date}</div>

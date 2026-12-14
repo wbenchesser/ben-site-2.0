@@ -74,7 +74,7 @@ export default function HomePage() {
             <h3 className="home-subtitle">Recent Blog Posts</h3>
             <div className="home-list-grid home-wave home-wave-blog">
               {blogs.slice(0, 3).map((b) => (
-                <a key={b.id} className="blog-card" href={`#/blog/${b.id}`}>
+                <a key={b.id} className="blog-card" href={`/blog/${b.id}`}>
                   <div className="blog-card-inner">
                     <h3 className="blog-title">{b.title}</h3>
                     <div className="blog-meta">{b.date}</div>
@@ -83,7 +83,7 @@ export default function HomePage() {
                 </a>
               ))}
             </div>
-            <p className="read-more"><a href="#/blog">Read all blog posts →</a></p>
+            <p className="read-more"><a href="/blog">Read all blog posts →</a></p>
           </section>
 
           <section className='section'>
@@ -94,7 +94,7 @@ export default function HomePage() {
             <h3 className="home-subtitle">Recent Poems</h3>
             <div className="home-list-grid home-wave home-wave-poems">
               {poems.slice(0, 3).map((p) => (
-                <a key={p.id} className="poem-card" href={`#/poetry/${p.id}`}>
+                <a key={p.id} className="poem-card" href={`/poetry/${p.id}`}>
                   <div className="poem-card-inner">
                     <h3 className="poem-title">{p.title}</h3>
                     <div className="poem-meta">{p.date}</div>
@@ -102,7 +102,7 @@ export default function HomePage() {
                 </a>
               ))}
             </div>
-            <p><a href="#/poetry">Read all poems →</a></p>
+            <p><a href="/poetry">Read all poems →</a></p>
           </section>
         </div>
       </main>

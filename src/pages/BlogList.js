@@ -9,7 +9,7 @@ export default function BlogList() {
         <h1 className="page-title">Blog</h1>
         <div className="blog-grid" role="list">
           {blogs.map((b) => (
-            <a key={b.id} role="listitem" className="blog-card" href={`#/blog/${b.id}`}>
+            <a key={b.id} role="listitem" className="blog-card" href={`/blog/${b.id}`}>
               <div className="blog-card-inner">
                 <h3 className="blog-title">{b.title}</h3>
                 <div className="blog-meta">{b.date}</div>

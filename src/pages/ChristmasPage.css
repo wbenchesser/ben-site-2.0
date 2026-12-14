@@ -1,0 +1,343 @@
+.christmas {
+  --cream: #f8e8cf;
+  --cranberry: #a53644;
+  --stage-size: min(76vw, 350px);
+  --reveal-duration: 1150ms;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  isolation: isolate;
+  position: relative;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #374839 0%, #23342b 40%, #121e19 88%);
+  color: var(--cream);
+}
+
+.christmas::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: radial-gradient(circle, #ffebc4 0.6px, transparent 1.5px) 12px 25px / 83px 91px,
+    radial-gradient(circle, #ffebc4 0.5px, transparent 1.2px) 43px 7px / 111px 117px;
+  opacity: 0.16;
+}
+
+.christmas--opened {
+  justify-content: flex-start;
+  padding-top: clamp(34px, 7svh, 76px);
+}
+
+.christmas h1 {
+  margin: 0;
+  max-width: 13em;
+  text-align: center;
+  text-wrap: balance;
+  font: 700 clamp(2.5rem, 7vw, 5.3rem)/1.02 var(--font-hero);
+  letter-spacing: -0.045em;
+  animation: christmas-appear 900ms 300ms both;
+}
+
+.christmas h1:focus {
+  outline: none;
+}
+
+.christmas-presenter {
+  display: block;
+  margin-bottom: 10px;
+  font: italic 400 clamp(0.8rem, 2.6vw, 1.2rem)/1.3 var(--font-body);
+  letter-spacing: normal;
+}
+
+.christmas-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--stage-size);
+  aspect-ratio: 1;
+}
+
+.christmas-mailer-exit {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 84%;
+}
+
+.christmas--opened .christmas-mailer-exit {
+  animation: christmas-mailer-out var(--reveal-duration) cubic-bezier(.2,.8,.3,1) both;
+  pointer-events: none;
+}
+
+.christmas-mailer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  border: 1px solid #f1d2a2;
+  box-shadow: inset 0 0 24px #7a40272b, 0 25px 48px #09130eb3, 0 4px 0 #946746;
+  background:
+    repeating-linear-gradient(94deg, #fff4df14 0 1px, transparent 1px 5px),
+    linear-gradient(150deg, #f2d7aa, #d3a475);
+  animation: christmas-float 5.6s ease-in-out infinite;
+}
+
+.christmas-mailer--cutting {
+  animation-play-state: paused;
+}
+
+.christmas-mailer-fold {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30%;
+  background: linear-gradient(#fce6bd, #e3bc8d);
+  clip-path: polygon(0 0, 100% 0, 87% 100%, 13% 100%);
+  opacity: 0.6;
+}
+
+.christmas-stamp {
+  position: absolute;
+  top: 10%;
+  right: 19%;
+  display: grid;
+  place-items: center;
+  width: 15%;
+  aspect-ratio: 0.88;
+  border: 3px dotted #f3d5ac;
+  background: var(--cranberry);
+  color: var(--cream);
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  transform: rotate(9deg);
+}
+
+.christmas-address {
+  position: absolute;
+  left: 13%;
+  bottom: calc(22% - 5px);
+  color: #552e27;
+  transform: rotate(-6deg);
+}
+
+.christmas-address span {
+  display: block;
+  font: clamp(2.4rem, 9vw, 4rem)/1 var(--font-signature);
+}
+
+.christmas-address small {
+  display: block;
+  margin-top: 5px;
+  transform: translate(-6px, 4px);
+  font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+}
+
+.christmas-seam {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  right: 9%;
+  width: 5px;
+  border-radius: 3px;
+  background: radial-gradient(circle, #75413d 2px, transparent 2.6px) center top / 5px 12px;
+}
+
+.christmas-seam::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--cut) * 100%);
+  border-radius: inherit;
+  background: #6a3429;
+  content: '';
+}
+
+.christmas-cut {
+  position: absolute;
+  top: 3%;
+  bottom: 3%;
+  right: calc(9% - 23px);
+  width: 51px;
+  touch-action: none;
+  cursor: ns-resize;
+  border-radius: 4px;
+}
+
+.christmas-cut:focus-visible {
+  outline: 2px solid #552e27;
+  outline-offset: 2px;
+}
+
+#christmas-instructions {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.87rem;
+}
+
+.christmas-record {
+  grid-area: 1 / 1;
+  width: 78%;
+  aspect-ratio: 1;
+  animation: christmas-disc-out var(--reveal-duration) cubic-bezier(.2,.8,.3,1) both;
+}
+
+.christmas-record-float {
+  width: 100%;
+  height: 100%;
+  animation: christmas-float 5.6s var(--reveal-duration) ease-in-out infinite;
+}
+
+.christmas-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid #f4e4d9;
+  background:
+    radial-gradient(circle, transparent 0 6%, #efe6d2 6.5% 8%, #a53644 8.5% 29%, #f5e1bf 29.5% 30%, transparent 30.5%),
+    repeating-radial-gradient(circle, #fff4 0 1px, transparent 1px 3px),
+    conic-gradient(from 25deg, #d1acba, #fff5d3, #91acb8, #ded0a4, #ead2d6, #8a9d9f, #fbebd8, #d1acba);
+  mask-image: radial-gradient(circle, transparent 5.8%, #000 6.3%);
+  animation: christmas-spin 32s linear infinite;
+}
+
+.christmas-credits,
+.christmas-tracks {
+  width: min(100%, 510px);
+  animation: christmas-appear 850ms 700ms both;
+}
+
+.christmas-credits {
+  position: relative;
+  margin: 0 0 28px;
+  padding: clamp(22px, 5vw, 32px);
+  border: 1px solid #e6c89c;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(94deg, #75413d08 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #fff0d7, #f0d6ae);
+  box-shadow: inset 0 0 20px #7a402719, 0 9px 20px #09130e70;
+  color: #552e27;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.christmas-credits::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #a5364452;
+  pointer-events: none;
+}
+
+.christmas-credits::before {
+  content: '';
+  float: right;
+  width: 35px;
+  height: 35px;
+  margin: -5px 0 4px 12px;
+  border: 2px dotted var(--cranberry);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 45%, var(--cranberry) 48% 52%, transparent 55%),
+    #f8e8cf;
+  pointer-events: none;
+}
+
+.christmas-credits-close {
+  display: block;
+  margin-top: 14px;
+  font-style: italic;
+}
+
+.christmas-tracks h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.christmas-tracks ol {
+  padding-left: 1.75rem;
+  margin: 12px 0;
+  border-block: 1px solid #f8e8cf45;
+}
+
+.christmas-track-name {
+  display: grid;
+  gap: 4px;
+  padding: 12px 6px;
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+button.christmas-track-name {
+  cursor: pointer;
+}
+
+button.christmas-track-name:hover {
+  text-decoration: underline;
+}
+
+.christmas-track-name[aria-current="true"] {
+  background: #f8e8cf15;
+}
+
+.christmas-track-name small {
+  color: #dfcbb2;
+}
+
+.christmas-tracks iframe {
+  display: block;
+  width: 100%;
+  height: 166px;
+  border: 0;
+  border-radius: 4px;
+  background: #f7f2eb;
+}
+
+.christmas-soundcloud {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--cream);
+  font-size: 0.8rem;
+}
+
+@keyframes christmas-float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-11px) rotate(1.5deg); }
+}
+
+@keyframes christmas-mailer-out {
+  30% { opacity: 1; }
+  to { transform: translate(-45%, 14%) rotate(-16deg); opacity: 0; visibility: hidden; }
+}
+
+@keyframes christmas-disc-out {
+  from { transform: translateX(-6%) scale(0.8); }
+  60% { transform: translateX(35%) scale(1.04); }
+  to { transform: none; }
+}
+
+@keyframes christmas-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes christmas-appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas *,
+  .christmas *::before {
+    animation: none;
+  }
+
+  .christmas--opened .christmas-mailer-exit {
+    visibility: hidden;
+  }
+}

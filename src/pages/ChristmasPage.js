@@ -1,0 +1,186 @@
+import { useEffect, useRef, useState } from 'react';
+import './ChristmasPage.css';
+
+const presenter = 'Band Called Sandwich Presents:';
+const albumTitle = "Season's Eatings";
+
+const tracks = [
+  {
+    title: 'It’s Beginning to Look a Lot Like Christmas',
+    artist: 'Michael Bublé',
+    url: 'https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to',
+  },
+  {
+    title: 'Santa Claus Is Coming to Town',
+    artist: 'Goldfinger',
+    url: 'https://soundcloud.com/goldfinger-official/santa-claus-is-coming-to-town',
+  },
+  {
+    title: 'Rudolph the Red-Nosed Reindeer',
+    artist: 'Goldfinger',
+    url: 'https://soundcloud.com/goldfinger-official/rudolph-the-red-nosed-reindeer',
+  },
+  {
+    title: 'Jingle Bells',
+    artist: 'ProdMusic - Musicais',
+    url: 'https://soundcloud.com/prodmusic-producoes-musicais/jingle-bells',
+  },
+];
+
+export default function ChristmasPage() {
+  const [opened, setOpened] = useState(false);
+  const [cut, setCut] = useState(0);
+  const [selectedTrack, setSelectedTrack] = useState(0);
+  const gesture = useRef(null);
+  const heading = useRef(null);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${presenter} ${albumTitle}`;
+    return () => { document.title = previousTitle; };
+  }, []);
+
+  useEffect(() => {
+    if (opened) heading.current?.focus({ preventScroll: true });
+  }, [opened]);
+
+  function openPackage() {
+    gesture.current = null;
+    setCut(1);
+    setOpened(true);
+  }
+
+  function startCut(event) {
+    if (gesture.current || !event.isPrimary || event.button !== 0) return;
+    const { top, height } = event.currentTarget.getBoundingClientRect();
+    if (event.clientY > top + height * 0.3) return;
+    gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, top, height };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setCut(0.01);
+  }
+
+  function cancelCut(event) {
+    if (gesture.current?.id !== event.pointerId) return;
+    gesture.current = null;
+    setCut(0);
+  }
+
+  function moveCut(event) {
+    const active = gesture.current;
+    if (!active || active.id !== event.pointerId) return;
+    if (active.complete) return;
+    if (Math.abs(event.clientX - active.x) > 48) {
+      cancelCut(event);
+      return;
+    }
+    const progress = Math.max(0.01, (event.clientY - active.y) / (active.height * 0.65));
+    active.complete = progress >= 1 || (event.clientY >= active.top + active.height * 0.9 && progress >= 0.8);
+    setCut(active.complete ? 1 : progress);
+  }
+
+  function finishCut(event) {
+    const active = gesture.current;
+    if (!active || active.id !== event.pointerId) return;
+    if (active.complete) openPackage();
+    else cancelCut(event);
+  }
+
+  const track = tracks[selectedTrack];
+  const playerUrl = new URL('https://w.soundcloud.com/player/');
+  playerUrl.search = new URLSearchParams({
+    url: track.url,
+    auto_play: 'false',
+    color: '#a53644',
+    show_artwork: 'false',
+    hide_related: 'true',
+    show_comments: 'false',
+    show_reposts: 'false',
+  });
+
+  return (
+    <main className={`christmas${opened ? ' christmas--opened' : ''}`}>
+      {opened && (
+        <h1 ref={heading} tabIndex={-1}>
+          <span className="christmas-presenter">{presenter}</span>{' '}{albumTitle}
+        </h1>
+      )}
+      <div className="christmas-stage">
+        {opened && (
+          <div className="christmas-record" aria-hidden="true">
+            <div className="christmas-record-float">
+              <div className="christmas-disc" />
+            </div>
+          </div>
+        )}
+        <div className="christmas-mailer-exit" aria-hidden={opened || undefined}>
+          <div className={`christmas-mailer${cut && !opened ? ' christmas-mailer--cutting' : ''}`}>
+            <div className="christmas-mailer-fold" aria-hidden="true" />
+            <div className="christmas-stamp" aria-hidden="true">✦</div>
+            <div className="christmas-address" aria-hidden="true">
+              <span>To you</span>
+              <small>with love, from your friends in Carolina</small>
+            </div>
+            <div className="christmas-seam" aria-hidden="true" style={{ '--cut': cut }} />
+            {!opened && (
+              <div
+                className="christmas-cut"
+                role="button"
+                tabIndex={0}
+                aria-label="Open Christmas package"
+                aria-describedby="christmas-instructions"
+                onPointerDown={startCut}
+                onPointerMove={moveCut}
+                onPointerUp={finishCut}
+                onPointerCancel={cancelCut}
+                onLostPointerCapture={cancelCut}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openPackage();
+                  }
+                }}
+                onClick={(event) => {
+                  if (event.detail === 0) openPackage();
+                }}
+              />
+            )}
+          </div>
+        </div>
+      </div>
+      {opened && (
+        <p className="christmas-credits">
+          Featuring vocals from Aidan Maguire and Bailey McCowan, with additional production assistance from Kyle Bublic,
+          Quinn Curtis, Audrey Dezern, and William Chesser. If you have even a fraction of the fun
+          we had making it, you’re in for a great time. We hope you enjoy it.
+          <span className="christmas-credits-close">
+            Made with Christmas spirit by Rachel Kripner and Ben Chesser.
+          </span>
+        </p>
+      )}
+      {opened ? (
+        <section className="christmas-tracks" aria-labelledby="christmas-track-heading">
+          <h2 id="christmas-track-heading">Track list</h2>
+          <ol>
+            {tracks.map((entry, index) => (
+              <li key={entry.url}>
+                <button
+                  type="button"
+                  className="christmas-track-name"
+                  aria-current={index === selectedTrack ? 'true' : undefined}
+                  onClick={() => setSelectedTrack(index)}
+                >
+                  <span>{entry.title}</span>
+                  <small>{entry.artist}</small>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <iframe key={track.url} title={`SoundCloud player — ${track.title}`} src={playerUrl.href} allow="autoplay" />
+          <a className="christmas-soundcloud" href={track.url}>Listen on SoundCloud ↗</a>
+        </section>
+      ) : (
+        <p id="christmas-instructions">Swipe down the dotted edge to open</p>
+      )}
+    </main>
+  );
+}
