@@ -55,6 +55,8 @@
 }
 
 .christmas-stage {
+  transform-origin: top left;
+  z-index: 1;
   position: relative;
   display: grid;
   place-items: center;
@@ -284,6 +286,12 @@ button.christmas-track-name:hover {
 
 .christmas-track-name[aria-current="true"] {
   background: #f8e8cf15;
+  box-shadow: inset 3px 0 #e5bd89;
+}
+
+.christmas-track-name:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
 }
 
 .christmas-track-name small {
@@ -317,8 +325,8 @@ button.christmas-track-name:hover {
 }
 
 @keyframes christmas-disc-out {
-  from { transform: translateX(-6%) scale(0.8); }
-  60% { transform: translateX(35%) scale(1.04); }
+  from { transform: scale(0.88); }
+  45% { transform: translateX(15%) scale(1); }
   to { transform: none; }
 }
 
@@ -329,6 +337,41 @@ button.christmas-track-name:hover {
 @keyframes christmas-appear {
   from { opacity: 0; transform: translateY(9px); }
   to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1024px) {
+  .christmas--opened {
+    --stage-size: 300px;
+    display: grid;
+    grid-template-areas:
+      "title title"
+      "disc tracks"
+      "credits tracks";
+    grid-template-columns: repeat(2, minmax(0, 480px));
+    align-content: start;
+    justify-content: center;
+    gap: 16px clamp(36px, 6vw, 88px);
+    padding-inline: 40px;
+  }
+
+  .christmas--opened h1 {
+    grid-area: title;
+    justify-self: center;
+  }
+
+  .christmas--opened .christmas-stage {
+    grid-area: disc;
+    justify-self: center;
+  }
+
+  .christmas-credits {
+    grid-area: credits;
+    margin-bottom: 0;
+  }
+
+  .christmas-tracks {
+    grid-area: tracks;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

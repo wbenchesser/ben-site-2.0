@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './ChristmasPage.css';
 
 const presenter = 'Band Called Sandwich Presents:';
@@ -33,6 +33,8 @@ export default function ChristmasPage() {
   const [selectedTrack, setSelectedTrack] = useState(0);
   const gesture = useRef(null);
   const heading = useRef(null);
+  const stage = useRef(null);
+  const sealedBounds = useRef(null);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -45,10 +47,30 @@ export default function ChristmasPage() {
   }, [opened]);
 
   function openPackage() {
+    sealedBounds.current = stage.current.getBoundingClientRect();
     gesture.current = null;
     setCut(1);
     setOpened(true);
   }
+
+  useLayoutEffect(() => {
+    if (!opened) return;
+    const element = stage.current;
+    const from = sealedBounds.current;
+    const to = element.getBoundingClientRect();
+    if (!to.width || !element.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Start at the sealed package's screen position before painting the opened layout.
+    const dx = from.left - to.left;
+    const dy = from.top - to.top;
+    const start = `translate(${dx}px, ${dy}px) scale(${from.width / to.width})`;
+    const motion = element.animate([
+      { transform: start, offset: 0 },
+      { transform: start, offset: 0.22, easing: 'cubic-bezier(.3,0,.15,1)' },
+      { transform: 'none' },
+    ], { duration: 1400 });
+    return () => motion.cancel();
+  }, [opened]);
 
   function startCut(event) {
     if (gesture.current || !event.isPrimary || event.button !== 0) return;
@@ -104,7 +126,7 @@ export default function ChristmasPage() {
           <span className="christmas-presenter">{presenter}</span>{' '}{albumTitle}
         </h1>
       )}
-      <div className="christmas-stage">
+      <div className="christmas-stage" ref={stage}>
         {opened && (
           <div className="christmas-record" aria-hidden="true">
             <div className="christmas-record-float">
