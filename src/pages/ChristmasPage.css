@@ -35,23 +35,47 @@
 
 .christmas h1 {
   margin: 0;
-  max-width: 13em;
-  text-align: center;
-  text-wrap: balance;
-  font: 700 clamp(2.5rem, 7vw, 5.3rem)/1.02 var(--font-hero);
-  letter-spacing: -0.045em;
+  width: min(100%, 650px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(8px, 2vw, 24px);
+  padding: clamp(12px, 2vw, 20px) clamp(12px, 3vw, 36px);
+  background: linear-gradient(110deg, #f4deba, #fff0d5 48%, #f1d6ac);
+  border-radius: 3px;
+  outline: 1px dashed #a77b54;
+  outline-offset: -6px;
+  box-shadow: 0 6px 18px #09130e44;
   animation: christmas-appear 900ms 300ms both;
 }
 
-.christmas h1:focus {
-  outline: none;
+.christmas h1 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
 }
 
-.christmas-presenter {
-  display: block;
-  margin-bottom: 10px;
-  font: italic 400 clamp(0.8rem, 2.6vw, 1.2rem)/1.3 var(--font-body);
-  letter-spacing: normal;
+.christmas-lettering {
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, 1vw, 10px);
+}
+
+.christmas-lettering img:last-child {
+  width: 82%;
+}
+
+.christmas-cookie-print {
+  float: left;
+  width: clamp(80px, 20vw, 116px);
+  height: auto;
+  margin: 2px 16px 10px 0;
+  border: 4px solid #fff6e5;
+  border-bottom-width: 9px;
+  box-shadow: 0 2px 5px #4b302741;
+  transform: rotate(-3deg);
 }
 
 .christmas-stage {

@@ -4,6 +4,8 @@ import './ChristmasPage.css';
 const presenter = 'Band Called Sandwich Presents:';
 const albumTitle = "Season's Eatings";
 
+const artwork = `${process.env.PUBLIC_URL || ''}/images/christmas`;
+
 const tracks = [
   {
     title: 'It’s Beginning to Look a Lot Like Christmas',
@@ -122,8 +124,13 @@ export default function ChristmasPage() {
   return (
     <main className={`christmas${opened ? ' christmas--opened' : ''}`}>
       {opened && (
-        <h1 ref={heading} tabIndex={-1}>
-          <span className="christmas-presenter">{presenter}</span>{' '}{albumTitle}
+        <h1 ref={heading} tabIndex={-1} aria-label={`${presenter} ${albumTitle}`}>
+          <img className="christmas-cookie" src={`${artwork}/gingerbread-left.png`} alt="" width="173" height="217" />
+          <span className="christmas-lettering">
+            <img src={`${artwork}/presenter.png`} alt="" width="360" height="25" />
+            <img src={`${artwork}/title.png`} alt="" width="256" height="99" />
+          </span>
+          <img className="christmas-cookie" src={`${artwork}/gingerbread-right.png`} alt="" width="168" height="217" />
         </h1>
       )}
       <div className="christmas-stage" ref={stage}>
@@ -171,6 +178,8 @@ export default function ChristmasPage() {
       </div>
       {opened && (
         <p className="christmas-credits">
+          <img className="christmas-cookie-print" src={`${artwork}/cookie-print.webp`}
+            alt="Homemade cookies iced with the album title beside two gingerbread figures." width="420" height="420" />
           Featuring vocals from Aidan Maguire and Bailey McCowan, with additional production assistance from Kyle Bublic,
           Quinn Curtis, Audrey Dezern, and William Chesser. If you have even a fraction of the fun
           we had making it, you’re in for a great time. We hope you enjoy it.
