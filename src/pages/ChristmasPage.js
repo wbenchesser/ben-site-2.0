@@ -133,53 +133,61 @@ export default function ChristmasPage() {
           <img className="christmas-cookie" src={`${artwork}/gingerbread-right.png`} alt="" width="168" height="217" />
         </h1>
       )}
-      <div className="christmas-stage" ref={stage}>
-        {opened && (
-          <div className="christmas-record" aria-hidden="true">
-            <div className="christmas-record-float">
-              <div className="christmas-disc" />
+      <div className="christmas-keepsakes">
+        <div className="christmas-stage" ref={stage}>
+          {opened && (
+            <div className="christmas-record" aria-hidden="true">
+              <div className="christmas-record-float">
+                <div className="christmas-disc" />
+              </div>
             </div>
-          </div>
-        )}
-        <div className="christmas-mailer-exit" aria-hidden={opened || undefined}>
-          <div className={`christmas-mailer${cut && !opened ? ' christmas-mailer--cutting' : ''}`}>
-            <div className="christmas-mailer-fold" aria-hidden="true" />
-            <div className="christmas-stamp" aria-hidden="true">✦</div>
-            <div className="christmas-address" aria-hidden="true">
-              <span>To you</span>
-              <small>with love, from your friends in Carolina</small>
+          )}
+          <div className="christmas-mailer-exit" aria-hidden={opened || undefined}>
+            <div className={`christmas-mailer${cut && !opened ? ' christmas-mailer--cutting' : ''}`}>
+              <div className="christmas-mailer-fold" aria-hidden="true" />
+              <div className="christmas-stamp" aria-hidden="true">✦</div>
+              <div className="christmas-address" aria-hidden="true">
+                <span>To you</span>
+                <small>with love, from your friends in Carolina</small>
+              </div>
+              <div className="christmas-seam" aria-hidden="true" style={{ '--cut': cut }} />
+              {!opened && (
+                <div
+                  className="christmas-cut"
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Open Christmas package"
+                  aria-describedby="christmas-instructions"
+                  onPointerDown={startCut}
+                  onPointerMove={moveCut}
+                  onPointerUp={finishCut}
+                  onPointerCancel={cancelCut}
+                  onLostPointerCapture={cancelCut}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      openPackage();
+                    }
+                  }}
+                  onClick={(event) => {
+                    if (event.detail === 0) openPackage();
+                  }}
+                />
+              )}
             </div>
-            <div className="christmas-seam" aria-hidden="true" style={{ '--cut': cut }} />
-            {!opened && (
-              <div
-                className="christmas-cut"
-                role="button"
-                tabIndex={0}
-                aria-label="Open Christmas package"
-                aria-describedby="christmas-instructions"
-                onPointerDown={startCut}
-                onPointerMove={moveCut}
-                onPointerUp={finishCut}
-                onPointerCancel={cancelCut}
-                onLostPointerCapture={cancelCut}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    openPackage();
-                  }
-                }}
-                onClick={(event) => {
-                  if (event.detail === 0) openPackage();
-                }}
-              />
-            )}
           </div>
         </div>
+        {opened && (
+          <figure className="christmas-polaroid">
+            <img src={`${artwork}/cookie-print.webp`}
+              alt="The Season’s Eatings cookies and two gingerbread figures on a wooden table."
+              width="420" height="420" />
+            <figcaption><time dateTime="2026-12-17">12/17/26</time></figcaption>
+          </figure>
+        )}
       </div>
       {opened && (
         <p className="christmas-credits">
-          <img className="christmas-cookie-print" src={`${artwork}/cookie-print.webp`}
-            alt="Homemade cookies iced with the album title beside two gingerbread figures." width="420" height="420" />
           Featuring vocals from Aidan Maguire and Bailey McCowan, with additional production assistance from Kyle Bublic,
           Quinn Curtis, Audrey Dezern, and William Chesser. If you have even a fraction of the fun
           we had making it, you’re in for a great time. We hope you enjoy it.

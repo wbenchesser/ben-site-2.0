@@ -67,17 +67,6 @@
   width: 82%;
 }
 
-.christmas-cookie-print {
-  float: left;
-  width: clamp(80px, 20vw, 116px);
-  height: auto;
-  margin: 2px 16px 10px 0;
-  border: 4px solid #fff6e5;
-  border-bottom-width: 9px;
-  box-shadow: 0 2px 5px #4b302741;
-  transform: rotate(-3deg);
-}
-
 .christmas-stage {
   transform-origin: top left;
   z-index: 1;
@@ -215,6 +204,8 @@
 }
 
 .christmas-disc {
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -225,6 +216,47 @@
     conic-gradient(from 25deg, #d1acba, #fff5d3, #91acb8, #ded0a4, #ead2d6, #8a9d9f, #fbebd8, #d1acba);
   mask-image: radial-gradient(circle, transparent 5.8%, #000 6.3%);
   animation: christmas-spin 32s linear infinite;
+}
+
+.christmas--opened .christmas-keepsakes {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 4%;
+  width: min(100%, 480px);
+  padding-block: 18px;
+}
+
+.christmas--opened .christmas-stage {
+  width: 100%;
+}
+
+.christmas-polaroid {
+  margin: 0;
+  width: 91%;
+  padding: 5px;
+  background: #fff6e5;
+  rotate: 3deg;
+  box-shadow: 0 5px 12px #09130e66;
+  animation: christmas-appear 850ms 700ms both, polaroid-drift 6s 1550ms ease-in-out infinite;
+}
+
+.christmas-polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.christmas-polaroid figcaption {
+  padding: 4px 3px 0;
+  text-align: right;
+  color: #65422e;
+  font: italic 0.75rem/1.2 Georgia, serif;
+}
+
+@keyframes polaroid-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
 }
 
 .christmas-credits,
@@ -365,7 +397,6 @@ button.christmas-track-name:hover {
 
 @media (min-width: 1024px) {
   .christmas--opened {
-    --stage-size: 300px;
     display: grid;
     grid-template-areas:
       "title title"
@@ -383,7 +414,7 @@ button.christmas-track-name:hover {
     justify-self: center;
   }
 
-  .christmas--opened .christmas-stage {
+  .christmas--opened .christmas-keepsakes {
     grid-area: disc;
     justify-self: center;
   }
