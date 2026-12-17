@@ -12,20 +12,8 @@
   isolation: isolate;
   position: relative;
   padding: 32px 20px;
-  background:
-    radial-gradient(ellipse at 50% 42%, #374839 0%, #23342b 40%, #121e19 88%);
+  background: #522a07;
   color: var(--cream);
-}
-
-.christmas::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  content: '';
-  background: radial-gradient(circle, #ffebc4 0.6px, transparent 1.5px) 12px 25px / 83px 91px,
-    radial-gradient(circle, #ffebc4 0.5px, transparent 1.2px) 43px 7px / 111px 117px;
-  opacity: 0.16;
 }
 
 .christmas--opened {
@@ -118,35 +106,31 @@
   position: absolute;
   top: 10%;
   right: 19%;
-  display: grid;
-  place-items: center;
-  width: 15%;
-  aspect-ratio: 0.88;
-  border: 3px dotted #f3d5ac;
-  background: var(--cranberry);
-  color: var(--cream);
-  font-size: clamp(1.25rem, 5vw, 2rem);
-  transform: rotate(9deg);
+  width: 16%;
+  height: auto;
+  image-rendering: pixelated;
+  transform: rotate(5deg);
 }
 
 .christmas-address {
   position: absolute;
-  left: 13%;
-  bottom: calc(22% - 5px);
+  left: 10%;
+  width: 74%;
+  bottom: calc(22% - 13px);
   color: #552e27;
-  transform: rotate(-6deg);
+  transform: rotate(-3deg);
 }
 
-.christmas-address span {
+.christmas-address img {
   display: block;
-  font: clamp(2.4rem, 9vw, 4rem)/1 var(--font-signature);
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
 }
 
-.christmas-address small {
-  display: block;
-  margin-top: 5px;
-  transform: translate(-6px, 4px);
-  font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+.christmas-address .christmas-address-love {
+  width: 28.2%;
+  margin-bottom: 4px;
 }
 
 .christmas-seam {
@@ -211,7 +195,7 @@
   border-radius: 50%;
   border: 1px solid #f4e4d9;
   background:
-    radial-gradient(circle, transparent 0 6%, #efe6d2 6.5% 8%, #a53644 8.5% 29%, #f5e1bf 29.5% 30%, transparent 30.5%),
+    radial-gradient(circle, transparent 0 6%, #efe6d2 6.5% 8%, var(--icing-pink) 8.5% 29%, #f5e1bf 29.5% 30%, transparent 30.5%),
     repeating-radial-gradient(circle, #fff4 0 1px, transparent 1px 3px),
     conic-gradient(from 25deg, #d1acba, #fff5d3, #91acb8, #ded0a4, #ead2d6, #8a9d9f, #fbebd8, #d1acba);
   mask-image: radial-gradient(circle, transparent 5.8%, #000 6.3%);
@@ -289,18 +273,18 @@
   pointer-events: none;
 }
 
-.christmas-credits::before {
-  content: '';
+.christmas-postmark {
+  display: grid;
+  place-items: center;
   float: right;
   width: 35px;
   height: 35px;
   margin: -5px 0 4px 12px;
-  border: 2px dotted var(--cranberry);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 45%, var(--cranberry) 48% 52%, transparent 55%),
-    #f8e8cf;
   pointer-events: none;
+}
+
+.christmas-postmark img {
+  image-rendering: pixelated;
 }
 
 .christmas-credits-close {
@@ -314,16 +298,25 @@
   font-size: 1rem;
 }
 
+.christmas-tracks h2 img {
+  display: block;
+  image-rendering: pixelated;
+}
+
 .christmas-tracks ol {
-  padding-left: 1.75rem;
+  list-style: none;
+  padding: 0;
   margin: 12px 0;
-  border-block: 1px solid #f8e8cf45;
+  border-block: 1px solid #cedbe142;
 }
 
 .christmas-track-name {
   display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
   gap: 4px;
-  padding: 12px 6px;
+  min-height: 44px;
+  align-items: center;
+  padding: 6px;
   width: 100%;
   background: none;
   border: 0;
@@ -341,8 +334,8 @@ button.christmas-track-name:hover {
 }
 
 .christmas-track-name[aria-current="true"] {
-  background: #f8e8cf15;
-  box-shadow: inset 3px 0 #e5bd89;
+  background: #1c88254d;
+  box-shadow: inset 3px 0 #1c8825;
 }
 
 .christmas-track-name:focus-visible {
@@ -350,8 +343,10 @@ button.christmas-track-name:hover {
   outline-offset: 2px;
 }
 
-.christmas-track-name small {
-  color: #dfcbb2;
+.christmas-track-name img {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
 }
 
 .christmas-tracks iframe {

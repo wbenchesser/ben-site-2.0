@@ -6,27 +6,18 @@ const albumTitle = "Season's Eatings";
 
 const artwork = `${process.env.PUBLIC_URL || ''}/images/christmas`;
 
+const icingPink = '#ef7f74';
+
+// Temporary SoundCloud recordings until the album is uploaded.
 const tracks = [
-  {
-    title: 'It’s Beginning to Look a Lot Like Christmas',
-    artist: 'Michael Bublé',
-    url: 'https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to',
-  },
-  {
-    title: 'Santa Claus Is Coming to Town',
-    artist: 'Goldfinger',
-    url: 'https://soundcloud.com/goldfinger-official/santa-claus-is-coming-to-town',
-  },
-  {
-    title: 'Rudolph the Red-Nosed Reindeer',
-    artist: 'Goldfinger',
-    url: 'https://soundcloud.com/goldfinger-official/rudolph-the-red-nosed-reindeer',
-  },
-  {
-    title: 'Jingle Bells',
-    artist: 'ProdMusic - Musicais',
-    url: 'https://soundcloud.com/prodmusic-producoes-musicais/jingle-bells',
-  },
+  { title: 'Santa Baby', url: 'https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to' },
+  { title: 'Blue Christmas', url: 'https://soundcloud.com/goldfinger-official/santa-claus-is-coming-to-town' },
+  { title: 'Melania Xmas ft. Bailey', url: 'https://soundcloud.com/goldfinger-official/rudolph-the-red-nosed-reindeer' },
+  { title: 'Christmas Presents', url: 'https://soundcloud.com/prodmusic-producoes-musicais/jingle-bells' },
+  { title: 'Baby, It’s Cold Outside', url: 'https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to' },
+  { title: 'Snowbank Blues', url: 'https://soundcloud.com/goldfinger-official/santa-claus-is-coming-to-town' },
+  { title: 'Exit Music (for a Christmas Film) ft. Aidan', url: 'https://soundcloud.com/goldfinger-official/rudolph-the-red-nosed-reindeer' },
+  { title: 'Last Christmas ft. Bailey', url: 'https://soundcloud.com/prodmusic-producoes-musicais/jingle-bells' },
 ];
 
 export default function ChristmasPage() {
@@ -114,7 +105,7 @@ export default function ChristmasPage() {
   playerUrl.search = new URLSearchParams({
     url: track.url,
     auto_play: 'false',
-    color: '#a53644',
+    color: icingPink,
     show_artwork: 'false',
     hide_related: 'true',
     show_comments: 'false',
@@ -122,7 +113,7 @@ export default function ChristmasPage() {
   });
 
   return (
-    <main className={`christmas${opened ? ' christmas--opened' : ''}`}>
+    <main style={{ '--icing-pink': icingPink }} className={`christmas${opened ? ' christmas--opened' : ''}`}>
       {opened && (
         <h1 ref={heading} tabIndex={-1} aria-label={`${presenter} ${albumTitle}`}>
           <img className="christmas-cookie" src={`${artwork}/gingerbread-left.png`} alt="" width="173" height="217" />
@@ -145,10 +136,10 @@ export default function ChristmasPage() {
           <div className="christmas-mailer-exit" aria-hidden={opened || undefined}>
             <div className={`christmas-mailer${cut && !opened ? ' christmas-mailer--cutting' : ''}`}>
               <div className="christmas-mailer-fold" aria-hidden="true" />
-              <div className="christmas-stamp" aria-hidden="true">✦</div>
-              <div className="christmas-address" aria-hidden="true">
-                <span>To you</span>
-                <small>with love, from your friends in Carolina</small>
+              <img className="christmas-stamp" src={`${artwork}/cup-stamp.png`} alt="" width="78" height="97" />
+              <div className="christmas-address">
+                <img className="christmas-address-love" src={`${artwork}/envelope-love.png`} alt="with love" width="110" height="32" />
+                <img src={`${artwork}/envelope-sender.png`} alt="from BAND CALLED SANDWICH" width="390" height="32" />
               </div>
               <div className="christmas-seam" aria-hidden="true" style={{ '--cut': cut }} />
               {!opened && (
@@ -179,8 +170,8 @@ export default function ChristmasPage() {
         </div>
         {opened && (
           <figure className="christmas-polaroid">
-            <img src={`${artwork}/cookie-print.webp`}
-              alt="The Season’s Eatings cookies and two gingerbread figures on a wooden table."
+            <img src={`${artwork}/cookie-print-white.webp`}
+              alt="The Season’s Eatings cookies and two gingerbread figures on a white background."
               width="420" height="420" />
             <figcaption><time dateTime="2026-12-17">12/17/26</time></figcaption>
           </figure>
@@ -188,9 +179,12 @@ export default function ChristmasPage() {
       </div>
       {opened && (
         <p className="christmas-credits">
-          Featuring vocals from Aidan Maguire and Bailey McCowan, with additional production assistance from Kyle Bublic,
-          Quinn Curtis, Audrey Dezern, and William Chesser. If you have even a fraction of the fun
-          we had making it, you’re in for a great time. We hope you enjoy it.
+          <span className="christmas-postmark" aria-hidden="true">
+            <img src={`${artwork}/tree-stamp.png`} alt="" width="26" height="26" />
+          </span>
+          Featuring vocals from Bailey McCowan and Aidan Maguire, with additional production assistance from Kyle Bublic,
+          Quinn Curtis, Audrey Dezern, and William Chesser. If you have a fraction of the fun listening
+          that we had making it, you’re in for a great time. We hope you enjoy it.
           <span className="christmas-credits-close">
             Made with Christmas spirit by Rachel Kripner and Ben Chesser.
           </span>
@@ -198,23 +192,23 @@ export default function ChristmasPage() {
       )}
       {opened ? (
         <section className="christmas-tracks" aria-labelledby="christmas-track-heading">
-          <h2 id="christmas-track-heading">Track list</h2>
-          <ol>
+          <h2 id="christmas-track-heading"><img src={`${artwork}/track-heading.png`} alt="Track list" width="153" height="31" /></h2>
+          <ol role="list">
             {tracks.map((entry, index) => (
-              <li key={entry.url}>
+              <li key={entry.title}>
                 <button
                   type="button"
                   className="christmas-track-name"
                   aria-current={index === selectedTrack ? 'true' : undefined}
                   onClick={() => setSelectedTrack(index)}
                 >
-                  <span>{entry.title}</span>
-                  <small>{entry.artist}</small>
+                  <img src={`${artwork}/number-${index + 1}.png`} alt="" />
+                  <img src={`${artwork}/track-${index + 1}.png`} alt={entry.title} />
                 </button>
               </li>
             ))}
           </ol>
-          <iframe key={track.url} title={`SoundCloud player — ${track.title}`} src={playerUrl.href} allow="autoplay" />
+          <iframe key={track.title} title={`SoundCloud player — ${track.title}`} src={playerUrl.href} allow="autoplay" />
           <a className="christmas-soundcloud" href={track.url}>Listen on SoundCloud ↗</a>
         </section>
       ) : (
