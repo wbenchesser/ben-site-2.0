@@ -17,7 +17,7 @@ export default function Topbar({ onOpenMenu, menuOpen = false, currentRoute = '/
       <div className="topbar-inner">
         <nav className="topbar-nav" aria-label="Main navigation">
           {links.map(([path, label]) => (
-            <a key={path} href={`#/${path}`} aria-current={section === path ? 'page' : undefined}>{label}</a>
+            <a key={path} href={`/${path}`} aria-current={section === path ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
         <button

@@ -19,7 +19,7 @@ export default function ProjectList() {
                 key={project.id}
                 className="project-card"
                 role="listitem"
-                href={`#/projects/${project.id}`}
+                href={`/projects/${project.id}`}
               >
                 <div className="project-card-inner">
                   <div className={imageClass} style={imageStyle} role="presentation" />

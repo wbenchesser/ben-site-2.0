@@ -2,31 +2,14 @@ import React from 'react';
 import { projects } from '../data/projects';
 import '../App.css';
 
-function useProjectFromHash() {
-  const [project, setProject] = React.useState(null);
-
-  React.useEffect(() => {
-    const sync = () => {
-      const id = (window.location.hash.split('/')[2] || '').trim();
-      const found = projects.find((p) => p.id === id);
-      setProject(found || null);
-    };
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, []);
-
-  return project;
-}
-
-export default function ProjectPage() {
-  const project = useProjectFromHash();
+export default function ProjectPage({ id }) {
+  const project = projects.find((entry) => entry.id === id);
 
   if (!project) {
     return (
       <main className="page">
         <div className="container">
-          <p>Project not found. <a href="#/projects">Back to Projects</a></p>
+          <p>Project not found. <a href="/projects">Back to Projects</a></p>
         </div>
       </main>
     );
@@ -35,7 +18,7 @@ export default function ProjectPage() {
   return (
     <main className="page">
       <div className="container project-container">
-        <p className="crumbs"><a href="#/projects">Projects</a> / <span>{project.title}</span></p>
+        <p className="crumbs"><a href="/projects">Projects</a> / <span>{project.title}</span></p>
         <h1 className="page-title">{project.title}</h1>
         <p className="project-summary">{project.summary}</p>
 

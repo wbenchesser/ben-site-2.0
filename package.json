@@ -16,6 +16,7 @@
   "scripts": {
     "gallery:thumbnails": "node scripts/gallery-thumbnails.cjs",
     "prebuild": "node scripts/gallery-thumbnails.cjs --check",
+    "postbuild": "node scripts/site-entries.cjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
