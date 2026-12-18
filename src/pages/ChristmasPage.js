@@ -8,16 +8,15 @@ const artwork = `${process.env.PUBLIC_URL || ''}/images/christmas`;
 
 const icingPink = '#ef7f74';
 
-// Temporary SoundCloud recordings until the album is uploaded.
 const tracks = [
-  { title: 'Santa Baby', url: 'https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to' },
-  { title: 'Blue Christmas', url: 'https://soundcloud.com/goldfinger-official/santa-claus-is-coming-to-town' },
-  { title: 'Melania Xmas ft. Bailey', url: 'https://soundcloud.com/goldfinger-official/rudolph-the-red-nosed-reindeer' },
-  { title: 'Christmas Presents', url: 'https://soundcloud.com/prodmusic-producoes-musicais/jingle-bells' },
-  { title: 'Baby, It’s Cold Outside', url: 'https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to' },
-  { title: 'Snowbank Blues', url: 'https://soundcloud.com/goldfinger-official/santa-claus-is-coming-to-town' },
-  { title: 'Exit Music (for a Christmas Film) ft. Aidan', url: 'https://soundcloud.com/goldfinger-official/rudolph-the-red-nosed-reindeer' },
-  { title: 'Last Christmas ft. Bailey', url: 'https://soundcloud.com/prodmusic-producoes-musicais/jingle-bells' },
+  { title: 'Santa Baby', url: 'https://soundcloud.com/band-called-sandwich/santa-baby' },
+  { title: 'Blue Christmas', url: 'https://soundcloud.com/band-called-sandwich/blue-christmas' },
+  { title: 'Melania Xmas ft. Bailey', url: 'https://soundcloud.com/band-called-sandwich/melania-xmas' },
+  { title: 'Christmas Presents', url: 'https://soundcloud.com/band-called-sandwich/christmas-presents' },
+  { title: 'Baby, It’s Cold Outside', url: 'https://soundcloud.com/band-called-sandwich/baby-its-cold-outside' },
+  { title: 'Snowbank Blues', url: 'https://soundcloud.com/band-called-sandwich/snowbank-blues' },
+  { title: 'Exit Music (for a Christmas Film) ft. Aidan', url: 'https://soundcloud.com/band-called-sandwich/exit-music-for-a-christmas-film' },
+  { title: 'Last Christmas ft. Bailey', url: 'https://soundcloud.com/band-called-sandwich/last-christmas' },
 ];
 
 export default function ChristmasPage() {
